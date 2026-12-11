@@ -89,6 +89,7 @@ export type MapPlaceResult = {
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const OPEN_METEO_MODEL = "era5_seamless";
+const POINT_CLIMATE_MODEL = "cerra";
 const FAST_PREVIEW_PERIOD = {
   startDate: "2016-01-01",
   endDate: "2020-12-31",
@@ -125,8 +126,7 @@ let lastReverseGeocodeRequestAt = 0;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function fetchClimateResponse(params: URLSearchParams): Promise<Response> {
-  // Use only historical ERA5-Land here; alternate providers are explicitly
-  // selected by the caller so result data is never silently blended.
+  // Use the explicitly selected CERRA reanalysis for point climate data.
   return fetch(`https://archive-api.open-meteo.com/v1/archive?${params}`, {
     headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(45_000),
@@ -173,7 +173,7 @@ async function fetchClimatePeriod(
   const params = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
-    models: OPEN_METEO_MODEL,
+    models: POINT_CLIMATE_MODEL,
     start_date: startDate,
     end_date: endDate,
     daily: "temperature_2m_mean,precipitation_sum",
@@ -191,7 +191,7 @@ async function loadClimatePeriodAggregate(
   longitude: number,
   period: { startDate: string; endDate: string },
 ): Promise<ClimatePeriodAggregate> {
-  const cacheKey = `${latitude.toFixed(3)},${longitude.toFixed(3)}:${period.startDate}:${OPEN_METEO_MODEL}`;
+  const cacheKey = `${latitude.toFixed(3)},${longitude.toFixed(3)}:${period.startDate}:${POINT_CLIMATE_MODEL}`;
   const cached = climatePeriodCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
   const pending = climatePeriodInflight.get(cacheKey);
@@ -426,7 +426,7 @@ export async function getClimateData({
   data: z.infer<typeof coordinatesSchema>;
 }): Promise<ClimateDataResult> {
   coordinatesSchema.parse(data);
-  const cacheKey = `point:${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}:${OPEN_METEO_MODEL}`;
+  const cacheKey = `point:${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}:${POINT_CLIMATE_MODEL}`;
   const cached = climateCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return { status: "success", data: cached.value };
   const pending = inflight.get(cacheKey);
@@ -453,7 +453,7 @@ export async function getClimatePreview({
   data: z.infer<typeof coordinatesSchema>;
 }): Promise<ClimateDataResult> {
   coordinatesSchema.parse(data);
-  const cacheKey = `point:${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}:${OPEN_METEO_MODEL}`;
+  const cacheKey = `point:${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}:${POINT_CLIMATE_MODEL}`;
   const cached = climateCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return { status: "success", data: cached.value };
   try {
