@@ -55,7 +55,7 @@ const findPlaces = searchPlaces;
 const findMapCity = reverseGeocodeCity;
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 const HALF_DAY_MS = 12 * 60 * 60 * 1000;
-const CLIMATE_CACHE_STORAGE_KEY = "klimascope-climate-cache-v3";
+const CLIMATE_CACHE_STORAGE_KEY = "klimascope-climate-cache-v4";
 const MAX_PERSISTED_CLIMATE_ENTRIES = 32;
 const PERSISTED_CLIMATE_MAX_AGE_MS = 7 * ONE_DAY_MS;
 type Language = "de" | "en";
@@ -78,7 +78,7 @@ const COPY = {
       `Flächenweiter Näherungswert aus ${count} über das Land verteilten Klimapunkten. Nicht bevölkerungsgewichtet.`,
     countryDataSource: (count: number) => `Open-Meteo ERA5-Seamless · ${count} räumliche Stichproben`,
     pointDataSource: {
-      "open-meteo": "ERA5-Seamless über Open-Meteo",
+      "open-meteo": "CERRA über Open-Meteo",
       "nasa-power": "NASA POWER · Ausweichquelle",
       copernicus: "Copernicus ERA5-Land",
     },
@@ -155,8 +155,8 @@ const COPY = {
         "Klimascope verbindet tägliche Klimadaten mit einer interaktiven Karte und Ortsdaten.",
       sections: [
         {
-          title: "Klima · ERA5-Seamless",
-          body: "Die Hauptquelle ist die ERA5-Seamless-Auswahl der Open-Meteo Archive API. Sie kombiniert ERA5- und ERA5-Land-Daten, da ERA5-Land selbst keine Niederschlagsvariable bereitstellt. Temperatur und Niederschlag können deshalb unterschiedliche Rasterauflösungen haben. Geladen werden tägliche Mitteltemperatur in 2 m Höhe und tägliche Niederschlagssumme für den ausgewählten Koordinatenpunkt. Das sind Raster- und Modellwerte, keine Messung einer Wetterstation am Ort.",
+          title: "Klima · CERRA",
+          body: "Die Punkt-Klimadaten stammen aus der CERRA-Reanalyse über die Open-Meteo Archive API. CERRA bietet für Europa ein Raster von etwa 5 km und deckt den vollständigen Referenzzeitraum 1991–2020 ab. Geladen werden tägliche Mitteltemperatur in 2 m Höhe und tägliche Niederschlagssumme für den ausgewählten Koordinatenpunkt. Das sind Raster- und Modellwerte, keine Messung einer Wetterstation am Ort.",
         },
         {
           title: "Referenzzeitraum · 1991–2020",
@@ -214,7 +214,7 @@ const COPY = {
       `Country-wide estimate from ${count} climate samples distributed across the territory. Not population-weighted.`,
     countryDataSource: (count: number) => `Open-Meteo ERA5-Seamless · ${count} spatial samples`,
     pointDataSource: {
-      "open-meteo": "ERA5-Seamless via Open-Meteo",
+      "open-meteo": "CERRA via Open-Meteo",
       "nasa-power": "NASA POWER · fallback source",
       copernicus: "Copernicus ERA5-Land",
     },
@@ -289,8 +289,8 @@ const COPY = {
       description: "Klimascope combines daily climate data with an interactive map and place data.",
       sections: [
         {
-          title: "Climate · ERA5-Seamless",
-          body: "The primary source is Open-Meteo Archive API’s ERA5-Seamless selection. It combines ERA5 and ERA5-Land data because ERA5-Land itself does not provide a precipitation variable. Temperature and precipitation can therefore have different grid resolutions. For the selected coordinate, the app requests daily mean temperature at 2 m and daily precipitation totals. These are gridded/model values, not readings from a weather station at the selected place.",
+          title: "Climate · CERRA",
+          body: "Point climate data comes from the CERRA reanalysis through the Open-Meteo Archive API. CERRA provides an approximately 5 km grid over Europe and covers the complete 1991–2020 reference period. For the selected coordinate, the app requests daily mean temperature at 2 m and daily precipitation totals. These are gridded/model values, not readings from a weather station at the selected place.",
         },
         {
           title: "Reference period · 1991–2020",
