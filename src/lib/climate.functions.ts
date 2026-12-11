@@ -88,6 +88,7 @@ export type MapPlaceResult = {
 };
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+const OPEN_METEO_MODEL = "era5_seamless";
 const FAST_PREVIEW_PERIOD = {
   startDate: "2016-01-01",
   endDate: "2020-12-31",
@@ -172,6 +173,7 @@ async function fetchClimatePeriod(
   const params = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
+    models: OPEN_METEO_MODEL,
     start_date: startDate,
     end_date: endDate,
     daily: "temperature_2m_mean,precipitation_sum",
@@ -189,7 +191,7 @@ async function loadClimatePeriodAggregate(
   longitude: number,
   period: { startDate: string; endDate: string },
 ): Promise<ClimatePeriodAggregate> {
-  const cacheKey = `${latitude.toFixed(3)},${longitude.toFixed(3)}:${period.startDate}`;
+  const cacheKey = `${latitude.toFixed(3)},${longitude.toFixed(3)}:${period.startDate}:${OPEN_METEO_MODEL}`;
   const cached = climatePeriodCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
   const pending = climatePeriodInflight.get(cacheKey);
@@ -424,7 +426,7 @@ export async function getClimateData({
   data: z.infer<typeof coordinatesSchema>;
 }): Promise<ClimateDataResult> {
   coordinatesSchema.parse(data);
-  const cacheKey = `point:${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}`;
+  const cacheKey = `point:${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}:${OPEN_METEO_MODEL}`;
   const cached = climateCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return { status: "success", data: cached.value };
   const pending = inflight.get(cacheKey);
@@ -451,7 +453,7 @@ export async function getClimatePreview({
   data: z.infer<typeof coordinatesSchema>;
 }): Promise<ClimateDataResult> {
   coordinatesSchema.parse(data);
-  const cacheKey = `point:${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}`;
+  const cacheKey = `point:${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}:${OPEN_METEO_MODEL}`;
   const cached = climateCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return { status: "success", data: cached.value };
   try {
@@ -513,7 +515,7 @@ export async function getCountryClimateData({
   }
 
   const samplesToUse = data.preview ? selectCountryPreviewSamples(samples) : samples;
-  const cacheKey = `country:${country.code}:1991-2020`;
+  const cacheKey = `country:${country.code}:1991-2020:${OPEN_METEO_MODEL}`;
   const cached = countryClimateCache.get(cacheKey);
   if (!data.preview && cached && cached.expiresAt > Date.now()) {
     return { status: "success", data: cached.value };
@@ -603,7 +605,7 @@ async function loadCountryPeriodAggregate(
   samples: Array<[number, number, number]>,
   period: { startDate: string; endDate: string },
 ): Promise<ClimatePeriodAggregate> {
-  const cacheKey = `country:${countryCode}:${samples.length}:${period.startDate}`;
+  const cacheKey = `country:${countryCode}:${samples.length}:${period.startDate}:${OPEN_METEO_MODEL}`;
   const cached = countryPeriodCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
   const pending = countryPeriodInflight.get(cacheKey);
