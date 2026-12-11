@@ -1,0 +1,25 @@
+import * as React from 'react';
+import { Primitive } from '@radix-ui/react-primitive';
+type PrimitiveButtonProps = React.ComponentPropsWithoutRef<typeof Primitive.button>;
+interface ToggleProps extends PrimitiveButtonProps {
+    /**
+     * The controlled state of the toggle.
+     */
+    pressed?: boolean | undefined;
+    /**
+     * The state of the toggle when initially rendered. Use `defaultPressed`
+     * if you do not need to control the state of the toggle.
+     * @defaultValue false
+     */
+    defaultPressed?: boolean | undefined;
+    /**
+     * The callback that fires when the state of the toggle changes.
+     */
+    onPressedChange?: {
+        bivarianceHack(pressed: boolean): void;
+    }['bivarianceHack'] | undefined;
+}
+declare const Toggle: React.ForwardRefExoticComponent<ToggleProps & React.RefAttributes<HTMLButtonElement>>;
+export { Toggle, Toggle as Root, };
+export type { ToggleProps };
+//# sourceMappingURL=toggle.d.mts.map
