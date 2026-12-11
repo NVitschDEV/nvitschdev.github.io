@@ -213,6 +213,8 @@ export default function ClimateMap({
     if (!containerRef.current) return;
     let disposed = false;
     let map: MapLibreMap | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+    let fallbackApplied = false;
 
     void loadGermanMapStyle()
       .then((style) => {
@@ -229,6 +231,12 @@ export default function ClimateMap({
         requestAnimationFrame(() => {
           if (!disposed) map?.resize();
         });
+        // The portfolio header and responsive panels can change the available map
+        // dimensions after mount. Keep MapLibre in sync instead of leaving a blank canvas.
+        resizeObserver = new ResizeObserver(() => {
+          if (!disposed) map?.resize();
+        });
+        resizeObserver.observe(containerRef.current);
         mapRef.current = map;
         map.addControl(new NavigationControl({ showCompass: false }), "top-left");
         map.addControl(
@@ -239,9 +247,26 @@ export default function ClimateMap({
           "bottom-left",
         );
 
+        map.on("error", (event) => {
+          // A style can download successfully while its remote vector tiles, glyphs,
+          // or sprites fail later. The original fallback only handled style-fetch
+          // errors, so those failures could leave an empty map forever. Retry once
+          // with plain OpenStreetMap raster tiles, which need no vector style assets.
+          console.warn("MapLibre reported a map resource error.", event.error);
+          if (!fallbackApplied) {
+            fallbackApplied = true;
+            setMapReady(false);
+            setMapFailed(false);
+            map?.setStyle(fallbackMapStyle());
+            return;
+          }
+          setMapFailed(true);
+        });
+
         map.on("style.load", () => {
-          // Reveal the map while vector tiles are still streaming in. Waiting for
-          // the full `load` event leaves a blank panel on slower connections.
+          // Reveal the map while tiles are still streaming in. Waiting for the full
+          // `load` event leaves a blank panel on slower connections.
+          setMapFailed(false);
           setMapReady(true);
           localizeLabels(map!, languageRef.current);
           localizeAttribution(map!, languageRef.current);
@@ -314,6 +339,7 @@ export default function ClimateMap({
 
     return () => {
       disposed = true;
+      resizeObserver?.disconnect();
       markerRef.current?.remove();
       markerRef.current = null;
       mapRef.current = null;
