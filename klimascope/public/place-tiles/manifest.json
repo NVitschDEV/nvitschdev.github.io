@@ -1,0 +1,18 @@
+{
+  "source": "GeoNames allCountries extract",
+  "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+  "attribution": "GeoNames (https://www.geonames.org/)",
+  "source_download": "https://download.geonames.org/export/dump/allCountries.zip",
+  "alternate_name_source": "GeoNames alternateNamesV2.zip (current German variants; preferred names ranked first)",
+  "country_name_source": "Unicode CLDR German territory names",
+  "created_utc": "2026-09-26T18:56:59+00:00",
+  "tile_size_degrees": {
+    "latitude": 2,
+    "longitude": 2
+  },
+  "feature_class": "P (populated places); excludes historical, destroyed, and neighborhood features",
+  "records": 4999497,
+  "records_with_german_place_names": 47478,
+  "non_empty_tiles": 4552,
+  "core_city_records": 110358
+}

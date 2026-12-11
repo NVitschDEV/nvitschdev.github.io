@@ -1,0 +1,397 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-temperature: var(--temperature);
+  --color-precipitation: var(--precipitation);
+  --color-glass: var(--glass);
+  --color-map-water: var(--map-water);
+  --font-sans: "Rubik", system-ui, sans-serif;
+  --font-display: "Rubik", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0;
+  --paper: oklch(0.975 0.008 240);
+  --sky: oklch(0.765 0.119 228.1);
+  --azure: oklch(0.664 0.114 237.7);
+  --ultra: oklch(0.409 0.227 267);
+  --ink: oklch(0.273 0.17 271.7);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--ultra);
+  --primary-foreground: var(--paper);
+  --secondary: var(--sky);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.93 0.025 235);
+  --muted-foreground: oklch(0.42 0.08 268);
+  --accent: var(--azure);
+  --accent-foreground: var(--paper);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: color-mix(in oklab, var(--ink) 24%, transparent);
+  --input: color-mix(in oklab, var(--ink) 45%, transparent);
+  --ring: var(--ultra);
+  --chart-1: var(--ultra);
+  --chart-2: var(--azure);
+  --chart-3: var(--sky);
+  --chart-4: var(--ink);
+  --chart-5: var(--azure);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ultra);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--sky);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--ink);
+  --sidebar-ring: var(--ultra);
+  --temperature: var(--sky);
+  --precipitation: var(--ultra);
+  --glass: var(--paper);
+  --map-water: oklch(0.92 0.035 235);
+}
+
+.dark {
+  --background: oklch(0.18 0.055 268);
+  --foreground: var(--paper);
+  --card: oklch(0.22 0.055 268);
+  --card-foreground: var(--paper);
+  --popover: oklch(0.22 0.055 268);
+  --popover-foreground: var(--paper);
+  --primary: var(--sky);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.3 0.07 267);
+  --secondary-foreground: var(--paper);
+  --muted: oklch(0.3 0.07 267);
+  --muted-foreground: oklch(0.75 0.04 235);
+  --accent: var(--azure);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 20%);
+  --input: oklch(1 0 0 / 24%);
+  --ring: var(--sky);
+  --chart-1: var(--sky);
+  --chart-2: var(--azure);
+  --chart-3: var(--paper);
+  --chart-4: var(--ink);
+  --chart-5: var(--azure);
+  --sidebar: oklch(0.22 0.055 268);
+  --sidebar-foreground: var(--paper);
+  --sidebar-primary: var(--sky);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: oklch(0.3 0.07 267);
+  --sidebar-accent-foreground: var(--paper);
+  --sidebar-border: oklch(1 0 0 / 20%);
+  --sidebar-ring: var(--sky);
+  --temperature: var(--sky);
+  --precipitation: var(--azure);
+  --glass: oklch(0.22 0.055 268);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    margin: 0;
+  }
+}
+
+.glass-panel {
+  background: var(--glass);
+  border: 1px solid var(--ink);
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 var(--ink);
+  backdrop-filter: none;
+}
+
+header .glass-panel {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+header .glass-panel input {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+header .glass-panel .text-muted-foreground {
+  color: color-mix(in oklab, var(--ink) 78%, transparent);
+}
+
+.climate-panel {
+  background: var(--paper);
+  border-color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.climate-panel > div:first-child {
+  background: var(--sky);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1rem;
+}
+
+.climate-panel h1 {
+  color: var(--ultra);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.climate-stat {
+  border: 1px solid var(--ink) !important;
+  border-radius: 0 !important;
+  background: var(--sky) !important;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.climate-summary {
+  border: 1px solid var(--ink);
+  border-radius: 0 !important;
+  background: var(--ultra);
+}
+
+.climate-summary p:first-child {
+  color: var(--paper);
+}
+
+.climate-summary p:last-child {
+  color: color-mix(in oklab, var(--paper) 82%, transparent);
+}
+
+.climate-zone-detail {
+  border: 1px solid var(--ink);
+  background: var(--sky);
+  box-shadow: 3px 3px 0 var(--ultra);
+  padding: 0.75rem;
+  color: var(--ink);
+}
+
+.climate-zone-detail-label {
+  color: var(--ultra);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+}
+
+.climate-guide {
+  background: var(--paper) !important;
+  border-left: 1px solid var(--ink) !important;
+  border-radius: 0 !important;
+  box-shadow: -7px 7px 0 var(--ultra) !important;
+  backdrop-filter: none !important;
+  color: var(--ink);
+}
+
+.climate-guide .text-muted-foreground {
+  color: color-mix(in oklab, var(--ink) 76%, transparent) !important;
+}
+
+.climate-guide .text-primary {
+  color: var(--ultra) !important;
+}
+
+.climate-guide .climate-guide-family,
+.climate-guide .climate-guide-letter,
+.climate-guide .climate-guide-code {
+  color: var(--paper) !important;
+}
+
+.climate-guide-header {
+  border-color: var(--ink) !important;
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.climate-guide-intro {
+  border: 1px solid var(--ink) !important;
+  border-radius: 0 !important;
+  background: var(--sky) !important;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.climate-guide-pill {
+  border: 1px solid var(--ink);
+  border-radius: 0 !important;
+  background: var(--paper) !important;
+}
+
+.climate-guide-family {
+  border: 1px solid var(--ink);
+  border-radius: 0 !important;
+  background: var(--ultra) !important;
+  color: var(--paper) !important;
+}
+
+.climate-guide-letter-panel {
+  border: 1px solid var(--ink);
+  border-radius: 0 !important;
+  background: color-mix(in oklab, var(--sky) 38%, var(--paper)) !important;
+}
+
+.climate-guide-letter,
+.climate-guide-code {
+  border: 1px solid var(--ink);
+  border-radius: 0 !important;
+  background: var(--ultra) !important;
+  color: var(--paper) !important;
+}
+
+.climate-guide-zone {
+  border: 1px solid var(--ink) !important;
+  border-radius: 0 !important;
+  background: var(--paper) !important;
+  box-shadow: 2px 2px 0 var(--sky);
+}
+
+.climate-guide-note {
+  border-color: var(--ink) !important;
+  border-radius: 0 !important;
+  background: var(--muted);
+}
+
+.climate-guide .border-t,
+.climate-guide [data-orientation="horizontal"] {
+  border-color: var(--ink) !important;
+}
+
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+.maplibregl-ctrl-group {
+  border: 1px solid var(--ink);
+  border-radius: 0 !important;
+  background: var(--sky);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.maplibregl-ctrl-group button {
+  background-color: var(--sky);
+  color: var(--ultra);
+}
+.maplibregl-ctrl-group button:hover {
+  background-color: var(--ultra);
+  color: var(--paper);
+}
+.maplibregl-ctrl-top-left {
+  top: 50%;
+  margin-top: 0;
+  transform: translateY(-50%);
+}
+@media (max-width: 639px) {
+  .maplibregl-map.has-selection .maplibregl-ctrl-top-left {
+    top: 18dvh;
+  }
+}
+.maplibregl-ctrl-attrib {
+  border: 1px solid var(--ink);
+  border-radius: 0 !important;
+  background: var(--sky) !important;
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 9px;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--ultra);
+}
+.climate-marker-shell {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+.climate-marker {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ultra) 22%, transparent);
+}
+.climate-marker span {
+  width: 14px;
+  height: 14px;
+  border: 3px solid white;
+  border-radius: 999px;
+  background: var(--ultra);
+  box-shadow: 0 3px 10px color-mix(in oklab, var(--ink) 38%, transparent);
+}
+
+/* Remove third-party editor badges from the published experience. */
+:where(a[href*="lovable.dev"], [class*="lovable-badge"], [id*="lovable-badge"], iframe[src*="lovable.dev"]) {
+  display: none !important;
+}
