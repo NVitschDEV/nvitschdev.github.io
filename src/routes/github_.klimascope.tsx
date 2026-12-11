@@ -55,7 +55,7 @@ const findPlaces = searchPlaces;
 const findMapCity = reverseGeocodeCity;
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 const HALF_DAY_MS = 12 * 60 * 60 * 1000;
-const CLIMATE_CACHE_STORAGE_KEY = "klimascope-climate-cache-v2";
+const CLIMATE_CACHE_STORAGE_KEY = "klimascope-climate-cache-v3";
 const MAX_PERSISTED_CLIMATE_ENTRIES = 32;
 const PERSISTED_CLIMATE_MAX_AGE_MS = 7 * ONE_DAY_MS;
 type Language = "de" | "en";
@@ -76,9 +76,9 @@ const COPY = {
     countryClimateLabel: "Flächenweiter Landesmittelwert",
     countryClimateSummary: (count: number) =>
       `Flächenweiter Näherungswert aus ${count} über das Land verteilten Klimapunkten. Nicht bevölkerungsgewichtet.`,
-    countryDataSource: (count: number) => `Open-Meteo ERA5-Land · ${count} räumliche Stichproben`,
+    countryDataSource: (count: number) => `Open-Meteo ERA5-Seamless · ${count} räumliche Stichproben`,
     pointDataSource: {
-      "open-meteo": "ERA5-Land über Open-Meteo",
+      "open-meteo": "ERA5-Seamless über Open-Meteo",
       "nasa-power": "NASA POWER · Ausweichquelle",
       copernicus: "Copernicus ERA5-Land",
     },
@@ -155,8 +155,8 @@ const COPY = {
         "Klimascope verbindet tägliche Klimadaten mit einer interaktiven Karte und Ortsdaten.",
       sections: [
         {
-          title: "Klima · ERA5-Land",
-          body: "Die Hauptquelle ist die ERA5-Land-Reanalyse über die Open-Meteo Archive API (ca. 10-km-Raster). Geladen werden tägliche Mitteltemperatur in 2 m Höhe und tägliche Niederschlagssumme für den ausgewählten Koordinatenpunkt. Das sind Raster- und Modellwerte, keine Messung einer Wetterstation am Ort.",
+          title: "Klima · ERA5-Seamless",
+          body: "Die Hauptquelle ist die ERA5-Seamless-Auswahl der Open-Meteo Archive API. Sie kombiniert ERA5- und ERA5-Land-Daten, da ERA5-Land selbst keine Niederschlagsvariable bereitstellt. Temperatur und Niederschlag können deshalb unterschiedliche Rasterauflösungen haben. Geladen werden tägliche Mitteltemperatur in 2 m Höhe und tägliche Niederschlagssumme für den ausgewählten Koordinatenpunkt. Das sind Raster- und Modellwerte, keine Messung einer Wetterstation am Ort.",
         },
         {
           title: "Referenzzeitraum · 1991–2020",
@@ -164,7 +164,7 @@ const COPY = {
         },
         {
           title: "Landesmittel · flächenweit",
-          body: "Die derzeit verfügbaren Landesmittel stammen ausschließlich aus Open-Meteo ERA5-Land und werden aus bis zu 24 über die größten Landesteile verteilten, flächengewichteten Punkten berechnet. Copernicus-Landeswerte werden erst angezeigt, wenn ein separater vorab berechneter Datensatz verfügbar ist. Klimascope vermischt die Anbieter nicht.",
+          body: "Die derzeit verfügbaren Landesmittel stammen ausschließlich aus Open-Meteo ERA5-Seamless und werden aus bis zu 24 über die größten Landesteile verteilten, flächengewichteten Punkten berechnet. Copernicus-Landeswerte werden erst angezeigt, wenn ein separater vorab berechneter Datensatz verfügbar ist. Klimascope vermischt die Anbieter nicht.",
         },
         {
           title: "Punkt-Ausweichquelle · NASA POWER",
@@ -212,9 +212,9 @@ const COPY = {
     countryClimateLabel: "Country-wide area mean",
     countryClimateSummary: (count: number) =>
       `Country-wide estimate from ${count} climate samples distributed across the territory. Not population-weighted.`,
-    countryDataSource: (count: number) => `Open-Meteo ERA5-Land · ${count} spatial samples`,
+    countryDataSource: (count: number) => `Open-Meteo ERA5-Seamless · ${count} spatial samples`,
     pointDataSource: {
-      "open-meteo": "ERA5-Land via Open-Meteo",
+      "open-meteo": "ERA5-Seamless via Open-Meteo",
       "nasa-power": "NASA POWER · fallback source",
       copernicus: "Copernicus ERA5-Land",
     },
@@ -289,8 +289,8 @@ const COPY = {
       description: "Klimascope combines daily climate data with an interactive map and place data.",
       sections: [
         {
-          title: "Climate · ERA5-Land",
-          body: "The primary source is the ERA5-Land reanalysis through the Open-Meteo Archive API (about a 10 km grid). For the selected coordinate, the app requests daily mean temperature at 2 m and daily precipitation totals. These are gridded/model values, not readings from a weather station at the selected place.",
+          title: "Climate · ERA5-Seamless",
+          body: "The primary source is Open-Meteo Archive API’s ERA5-Seamless selection. It combines ERA5 and ERA5-Land data because ERA5-Land itself does not provide a precipitation variable. Temperature and precipitation can therefore have different grid resolutions. For the selected coordinate, the app requests daily mean temperature at 2 m and daily precipitation totals. These are gridded/model values, not readings from a weather station at the selected place.",
         },
         {
           title: "Reference period · 1991–2020",
@@ -298,7 +298,7 @@ const COPY = {
         },
         {
           title: "Country mean · area-wide",
-          body: "Currently available country means use Open-Meteo ERA5-Land only and are calculated from up to 24 area-weighted points distributed across the largest land components. Copernicus country values will be shown only when a separate precomputed dataset is available. Klimascope does not blend providers.",
+          body: "Currently available country means use Open-Meteo ERA5-Seamless only and are calculated from up to 24 area-weighted points distributed across the largest land components. Copernicus country values will be shown only when a separate precomputed dataset is available. Klimascope does not blend providers.",
         },
         {
           title: "Point fallback · NASA POWER",
