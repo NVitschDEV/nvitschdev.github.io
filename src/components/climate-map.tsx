@@ -4,7 +4,6 @@ import {
   Map as MapLibreMap,
   Marker,
   NavigationControl,
-  type StyleSpecification,
 } from "maplibre-gl";
 
 type Location = {
@@ -22,31 +21,8 @@ type MapPoint = Location & {
   nameEn?: string | undefined;
   countryCode?: string | undefined;
 };
-type OpenFreeMapTileJson = {
-  tiles: string[];
-  minzoom: number;
-  maxzoom: number;
-  attribution: string;
-};
-
 const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
-const TILE_JSON_URL = "https://tiles.openfreemap.org/planet";
-let germanMapStylePromise: Promise<StyleSpecification> | undefined;
 
-function fallbackMapStyle(): StyleSpecification {
-  return {
-    version: 8,
-    sources: {
-      osm: {
-        type: "raster",
-        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-        tileSize: 256,
-        attribution: "© OpenStreetMap contributors",
-      },
-    },
-    layers: [{ id: "osm-raster", type: "raster", source: "osm" }],
-  };
-}
 
 const PLACE_LABEL_LAYERS = [
   "label_other",
@@ -79,37 +55,10 @@ function applyBlueMapPalette(map: MapLibreMap) {
   }
 }
 
-function loadGermanMapStyle(): Promise<StyleSpecification> {
-  germanMapStylePromise ??= (async () => {
-    const [styleResponse, tileJsonResponse] = await Promise.all([
-      fetch(MAP_STYLE_URL),
-      fetch(TILE_JSON_URL),
-    ]);
-    if (!styleResponse.ok || !tileJsonResponse.ok) {
-      throw new Error("Die deutsche Grundkarte ist vorübergehend nicht verfügbar.");
-    }
-
-    const style = (await styleResponse.json()) as StyleSpecification;
-    const tileJson = (await tileJsonResponse.json()) as OpenFreeMapTileJson;
-    const source = style.sources["openmaptiles"];
-    if (source?.type !== "vector") {
-      throw new Error("Die OpenMapTiles-Vektordatenquelle konnte nicht geladen werden.");
-    }
-
-    style.sources["openmaptiles"] = {
-      ...source,
-      tiles: tileJson.tiles,
-      minzoom: tileJson.minzoom,
-      maxzoom: tileJson.maxzoom,
-      attribution: tileJson.attribution,
-    };
-    delete style.sources["openmaptiles"].url;
-    return style;
-  })().catch((error: unknown) => {
-    console.warn("OpenFreeMap could not be loaded; using the OpenStreetMap fallback.", error);
-    return fallbackMapStyle();
-  });
-  return germanMapStylePromise;
+function loadGermanMapStyle(): Promise<string> {
+  // Pass the hosted style URL directly to MapLibre. Fetching its JSON and passing
+  // an object loses the style URL as the base for sprite, glyph and tile URLs.
+  return Promise.resolve(MAP_STYLE_URL);
 }
 
 function localizeLabels(map: MapLibreMap, language: Language) {
@@ -214,7 +163,6 @@ export default function ClimateMap({
     let disposed = false;
     let map: MapLibreMap | null = null;
     let resizeObserver: ResizeObserver | null = null;
-    let fallbackApplied = false;
 
     void loadGermanMapStyle()
       .then((style) => {
@@ -248,19 +196,9 @@ export default function ClimateMap({
         );
 
         map.on("error", (event) => {
-          // A style can download successfully while its remote vector tiles, glyphs,
-          // or sprites fail later. The original fallback only handled style-fetch
-          // errors, so those failures could leave an empty map forever. Retry once
-          // with plain OpenStreetMap raster tiles, which need no vector style assets.
+          // Individual vector-tile errors can be transient. Keep the original
+          // Positron vector style instead of replacing it with a different raster map.
           console.warn("MapLibre reported a map resource error.", event.error);
-          if (!fallbackApplied) {
-            fallbackApplied = true;
-            setMapReady(false);
-            setMapFailed(false);
-            map?.setStyle(fallbackMapStyle());
-            return;
-          }
-          setMapFailed(true);
         });
 
         map.on("style.load", () => {
