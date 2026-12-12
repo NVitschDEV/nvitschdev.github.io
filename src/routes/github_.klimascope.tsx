@@ -883,7 +883,7 @@ function ClimateAtlas() {
         language={language}
         onChange={setLanguage}
         className={
-          location ? "bottom-[calc(64dvh+1rem)] right-3 sm:bottom-4 sm:left-4 sm:right-auto" : "bottom-6 right-3"
+          location ? "bottom-[calc(64dvh+1rem)] right-3 sm:bottom-10 sm:left-4 sm:right-auto" : "bottom-6 right-3"
         }
         ariaLabel={copy.languageName}
       />
