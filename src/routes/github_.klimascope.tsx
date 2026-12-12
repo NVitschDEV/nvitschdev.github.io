@@ -883,7 +883,7 @@ function ClimateAtlas() {
         language={language}
         onChange={setLanguage}
         className={
-          location ? "bottom-[calc(64dvh+1rem)] right-3 sm:bottom-4 sm:right-4" : "bottom-6 right-3"
+          location ? "bottom-[calc(64dvh+1rem)] right-3 sm:bottom-4 sm:left-4 sm:right-auto" : "bottom-6 right-3"
         }
         ariaLabel={copy.languageName}
       />
@@ -901,7 +901,7 @@ function ClimateAtlas() {
       {location ? (
         <section
           aria-labelledby="climate-heading"
-          className="glass-panel climate-panel absolute z-[1050] bottom-3 left-1/2 flex max-h-[64dvh] w-[calc(100%-1.5rem)] max-w-[460px] -translate-x-1/2 flex-col overflow-hidden rounded-3xl animate-in fade-in slide-in-from-bottom-4 duration-300 sm:bottom-4 sm:top-auto sm:max-h-[80dvh] sm:w-[460px] sm:animate-in sm:slide-in-from-bottom-4"
+          className="glass-panel climate-panel absolute z-[1050] bottom-3 left-1/2 flex max-h-[64dvh] w-[calc(100%-1.5rem)] max-w-[460px] -translate-x-1/2 flex-col overflow-hidden rounded-3xl animate-in fade-in slide-in-from-bottom-4 duration-300 sm:bottom-4 sm:left-auto sm:right-4 sm:top-auto sm:max-h-[80dvh] sm:w-[460px] sm:translate-x-0 sm:animate-in sm:slide-in-from-bottom-4"
         >
           <div className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-5">
             <div className="min-w-0">
